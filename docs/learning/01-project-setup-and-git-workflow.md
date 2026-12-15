@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 |---|---|
 | 날짜 | 작업 2026-12-07 ~ 2026-12-15 / 작성 2026-12-15 (사후 작성) |
-| 브랜치 / PR | 작업: `docs/prd-v0.6` [#1](https://github.com/hongdh0514/AI-FDS/pull/1), `docs/documentation-rules` [#2](https://github.com/hongdh0514/AI-FDS/pull/2) / 작성: `docs/retro-adr-and-notes` (PR 생성 예정) |
+| 브랜치 / PR | 작업: `docs/prd-v0.6` [#1](https://github.com/hongdh0514/AI-FDS/pull/1), `docs/documentation-rules` [#2](https://github.com/hongdh0514/AI-FDS/pull/2) / 작성: `docs/retro-adr-and-notes` [#3](https://github.com/hongdh0514/AI-FDS/pull/3) |
 | 관련 요구사항 | DEC-F4 (main + feature 브랜치), NFR-SEC-02 (비밀정보 관리), PR-07 (재현성) |
 
 ## 1. 이번 작업에서 만든 것과 이유
