@@ -9,7 +9,7 @@
 | 항목 | 내용 |
 |---|---|
 | 문서명 | AI-FDS 제품 요구사항 문서 (Product Requirements Document) |
-| 버전 | v0.6 |
+| 버전 | v0.7 |
 | 상태 | 초안 (Draft) |
 | 작성일 | 2026-12-07 |
 | 작성자 | Dahan |
@@ -41,6 +41,7 @@
 | `TBD-` | 미결정 사항 | TBD-03 |
 | `RISK-` | 위험 요소 | RISK-02 |
 | `DEC-` | 결정 기록 | DEC-A1 |
+| `ADR-` | 설계 결정 기록 (`docs/decisions/`, PRD 밖의 문서) | ADR-0001 |
 
 ### 0.3 변경 이력
 
@@ -52,6 +53,7 @@
 | v0.4 | 2026-12-07 | FP-05·RULE-06의 자금 유입 이력에 같은 계좌가 수취 계좌인 `TRANSFER`를 포함 (`INCOMING` 또는 `TRANSFER`(수취 계좌 기준) → `OUTGOING`). TBD-31 결정 처리(DEC-C19), AC-1-31 테스트 보강, RISK-16·PaySim 부록 갱신, 유출 측 `TRANSFER`(송금) 포함 여부를 TBD-34로 분리 |
 | v0.5 | 2026-12-07 | RULE-06 평가 대상(`OUTGOING`)과 `TRANSFER` 제외를 명시, AC-1-31 (h) 추가, TBD-28에서 RULE-06 확정 사실 명시, TBD-34를 추후 확장 과제로 변경하고 FR-X10 추가, RISK-16을 유출 측 잔여 위험 중심으로 수정(영향도 중간 유지), 사기 패턴별 탐지 품질 지표(NFR-QLT-04, DR-26, AC-1-33) 추가, DEC-C20 추가 |
 | v0.6 | 2026-12-08 | AC-1-33 완료 판정 기준 명확화: 평가 기능이 정상 동작하면 데이터 부족·미생성 패턴을 사유와 함께 "평가 불가"로 기록해도 완료로 인정, 기능 미구현·오동작은 불인정. NFR-QLT-04에 평가 불가 패턴의 수치 미산출 원칙 추가, TBD-35 관련 요구사항에 AC-1-33 역참조 추가 |
+| v0.7 | 2026-12-15 | 설계 결정 기록(ADR) 연결: PR-01, DEC-D2·D3·D9 → ADR-0001 (DEC-D4 관련), DEC-C12~C14 → ADR-0002 (DEC-C6·C8 관련), DEC-B8~B12·C18~C20 → ADR-0003. 기존 결정 문구는 변경하지 않고 참조 링크만 추가. ID 체계 표에 `ADR-` 추가 |
 
 ---
 
@@ -104,7 +106,7 @@
 
 | ID | 원칙 | 설명 |
 |---|---|---|
-| PR-01 | 판정과 설명의 분리 | 이상 거래 판정은 규칙과 ML 모델만 담당한다. LLM은 탐지 결과 설명과 분석 보조만 담당하며 점수·등급·권고를 변경하지 않는다. |
+| PR-01 | 판정과 설명의 분리 | 이상 거래 판정은 규칙과 ML 모델만 담당한다. LLM은 탐지 결과 설명과 분석 보조만 담당하며 점수·등급·권고를 변경하지 않는다. ([ADR-0001](../decisions/ADR-0001-decision-explanation-separation.md)) |
 | PR-02 | 사람의 최종 판단 | 시스템은 "검토 권고"까지만 제공한다. 거래 판정과 상태 변경은 사람이 담당한다. |
 | PR-03 | 단계적 개발 | MVP부터 단계적으로 개발하며, 각 Phase 종료 시점에 시스템은 그 Phase까지의 기능만으로 단독 실행·시연할 수 있어야 한다. 이후 Phase의 기능이 구현되지 않았거나 꺼져 있어도 이전 Phase의 기능은 영향을 받지 않는다. |
 | PR-04 | 안전한 데이터 | 가상 데이터 또는 이용 조건을 확인한 공개 데이터만 사용한다. |
@@ -821,11 +823,11 @@
 | DEC-B5 | MVP에서는 자유 텍스트 거래 메모를 제외한다. |
 | DEC-B6 | 실제 개인정보 및 금융 계좌 정보 사용을 금지한다. |
 | DEC-B7 | 초기 사기 거래 비율은 1~3%를 기본 후보로 한다. |
-| DEC-B8 | (v0.3) 거래 유형은 `INCOMING`(입금), `OUTGOING`(출금), `TRANSFER`(계좌이체) 세 가지로 구분한다. |
-| DEC-B9 | (v0.3) 하나의 계좌이체는 하나의 `TRANSFER` 거래로 저장하며, 송금 계좌의 출금과 수취 계좌의 입금으로 나눠 중복 저장하지 않는다. |
-| DEC-B10 | (v0.3) `INCOMING`과 `OUTGOING`은 외부 자금의 유입·유출 거래를 표현한다. |
-| DEC-B11 | (v0.3) 거래 유형별로 송금 계좌·수취 계좌 필드의 필수 여부를 구분한다. |
-| DEC-B12 | (v0.3) 데이터 생성기와 탐지 엔진은 동일한 거래 유형 정의를 사용한다. |
+| DEC-B8 | (v0.3) 거래 유형은 `INCOMING`(입금), `OUTGOING`(출금), `TRANSFER`(계좌이체) 세 가지로 구분한다. ([ADR-0003](../decisions/ADR-0003-transaction-types-and-inflow-history.md)) |
+| DEC-B9 | (v0.3) 하나의 계좌이체는 하나의 `TRANSFER` 거래로 저장하며, 송금 계좌의 출금과 수취 계좌의 입금으로 나눠 중복 저장하지 않는다. ([ADR-0003](../decisions/ADR-0003-transaction-types-and-inflow-history.md)) |
+| DEC-B10 | (v0.3) `INCOMING`과 `OUTGOING`은 외부 자금의 유입·유출 거래를 표현한다. ([ADR-0003](../decisions/ADR-0003-transaction-types-and-inflow-history.md)) |
+| DEC-B11 | (v0.3) 거래 유형별로 송금 계좌·수취 계좌 필드의 필수 여부를 구분한다. ([ADR-0003](../decisions/ADR-0003-transaction-types-and-inflow-history.md)) |
+| DEC-B12 | (v0.3) 데이터 생성기와 탐지 엔진은 동일한 거래 유형 정의를 사용한다. ([ADR-0003](../decisions/ADR-0003-transaction-types-and-inflow-history.md)) |
 
 ### C. 이상 거래 탐지
 
@@ -836,35 +838,35 @@
 | DEC-C3 | 자동 승인 및 자동 차단 기능은 구현하지 않는다. |
 | DEC-C4 | 초기 규칙은 Python 코드로 정의한다. |
 | DEC-C5 | ML은 Phase 2에서 구현하며, 지도학습을 우선하고 비지도학습은 확장으로 둔다. |
-| DEC-C6 | 규칙 점수와 ML 점수는 정규화 후 가중합 방식을 검토한다 (Phase 2). |
+| DEC-C6 | 규칙 점수와 ML 점수는 정규화 후 가중합 방식을 검토한다 (Phase 2). (관련: [ADR-0002](../decisions/ADR-0002-risk-score-formula-and-versioning.md)) |
 | DEC-C7 | 위험 등급 초기 기준은 0~29 낮음, 30~69 중간, 70~100 높음으로 한다. |
-| DEC-C8 | 점수 기준과 결합 가중치는 추후 실험으로 검증한다. |
+| DEC-C8 | 점수 기준과 결합 가중치는 추후 실험으로 검증한다. (관련: [ADR-0002](../decisions/ADR-0002-risk-score-formula-and-versioning.md)) |
 | DEC-C9 | 성능 목표는 MVP 구현 후 측정 결과를 바탕으로 확정한다. |
 | DEC-C10 | 단건 분석 API는 Phase 1 P0 필수 기능으로 한다. |
 | DEC-C11 | 배치 탐지와 단건 분석은 동일한 탐지 모듈을 사용하며, 동일 거래·동일 이력 기준이면 결과가 같아야 한다. 이를 검증하는 일치 테스트를 둔다. |
-| DEC-C12 | Phase 1 위험 점수는 `min(100, 발동 규칙 가중치 합계)`로 계산하고, 규칙별 가중치와 기여 점수를 기록한다. |
-| DEC-C13 | 위험 점수는 사기 확률이 아닌 내부 위험 점수이다. |
-| DEC-C14 | 위험 점수 산식과 등급 기준은 버전으로 관리한다. |
+| DEC-C12 | Phase 1 위험 점수는 `min(100, 발동 규칙 가중치 합계)`로 계산하고, 규칙별 가중치와 기여 점수를 기록한다. ([ADR-0002](../decisions/ADR-0002-risk-score-formula-and-versioning.md)) |
+| DEC-C13 | 위험 점수는 사기 확률이 아닌 내부 위험 점수이다. ([ADR-0002](../decisions/ADR-0002-risk-score-formula-and-versioning.md)) |
+| DEC-C14 | 위험 점수 산식과 등급 기준은 버전으로 관리한다. ([ADR-0002](../decisions/ADR-0002-risk-score-formula-and-versioning.md)) |
 | DEC-C15 | (v0.2) Phase 1 단건 분석은 저장된 거래 ID 지정 방식만 구현한다. 신규 거래 직접 입력은 추후 확장으로 둔다. |
 | DEC-C16 | (v0.2) 배치와 단건 분석 결과를 모두 DB에 저장한다. 동일 거래 반복 분석 이력 관리는 상세 DB 설계 단계에서 결정한다. |
 | DEC-C17 | (v0.2) 배치 처리 시간과 단건 응답 시간은 성능 지표로, 규칙 탐지율은 탐지 품질 지표로 구분해 관리한다. |
-| DEC-C18 | (v0.3) FP-05는 `INCOMING` 거래 이후 같은 계좌에서 일정 시간 이내에 `OUTGOING` 거래가 발생하는 패턴으로 정의하며, 입금과 출금은 계좌 식별자로 연결한다. 시간 범위와 여러 차례 입금 시 금액 비교 기준은 상세 설계에서 정한다. |
-| DEC-C19 | (v0.4, DEC-C18 보완, TBD-31 결정) FP-05·RULE-06의 자금 유입 이력에 같은 계좌가 수취 계좌로 참여한 `TRANSFER`를 포함한다. 탐지 흐름은 `INCOMING` 또는 `TRANSFER`(수취 계좌 기준) → `OUTGOING`이다. 같은 계좌가 송금 계좌인 `TRANSFER`는 자금 유입으로 보지 않는다. RULE-06 평가 대상은 `OUTGOING`으로 유지한다. 거래 기록 원칙(DR-31, DR-32)은 변경하지 않는다. |
-| DEC-C20 | (v0.5) 유출 측 `TRANSFER`(송금) 포함 여부(TBD-34)는 Phase 1 범위 외 추후 확장 과제(FR-X10)로 두고 미결정 상태를 유지한다. RISK-16의 영향도는 잔여 위험을 반영해 중간으로 유지한다. 탐지 품질은 전체 탐지율과 함께 사기 패턴별 탐지율을 구분해 기록한다. |
+| DEC-C18 | (v0.3) FP-05는 `INCOMING` 거래 이후 같은 계좌에서 일정 시간 이내에 `OUTGOING` 거래가 발생하는 패턴으로 정의하며, 입금과 출금은 계좌 식별자로 연결한다. 시간 범위와 여러 차례 입금 시 금액 비교 기준은 상세 설계에서 정한다. ([ADR-0003](../decisions/ADR-0003-transaction-types-and-inflow-history.md)) |
+| DEC-C19 | (v0.4, DEC-C18 보완, TBD-31 결정) FP-05·RULE-06의 자금 유입 이력에 같은 계좌가 수취 계좌로 참여한 `TRANSFER`를 포함한다. 탐지 흐름은 `INCOMING` 또는 `TRANSFER`(수취 계좌 기준) → `OUTGOING`이다. 같은 계좌가 송금 계좌인 `TRANSFER`는 자금 유입으로 보지 않는다. RULE-06 평가 대상은 `OUTGOING`으로 유지한다. 거래 기록 원칙(DR-31, DR-32)은 변경하지 않는다. ([ADR-0003](../decisions/ADR-0003-transaction-types-and-inflow-history.md)) |
+| DEC-C20 | (v0.5) 유출 측 `TRANSFER`(송금) 포함 여부(TBD-34)는 Phase 1 범위 외 추후 확장 과제(FR-X10)로 두고 미결정 상태를 유지한다. RISK-16의 영향도는 잔여 위험을 반영해 중간으로 유지한다. 탐지 품질은 전체 탐지율과 함께 사기 패턴별 탐지율을 구분해 기록한다. ([ADR-0003](../decisions/ADR-0003-transaction-types-and-inflow-history.md)) |
 
 ### D. LLM, RAG, Agent
 
 | ID | 결정 |
 |---|---|
 | DEC-D1 | LLM은 교체 가능한 구조로 설계한다. |
-| DEC-D2 | MVP에서는 외부 LLM API를 사용하지 않는다. |
-| DEC-D3 | LLM 설명은 Phase 3에서 구현하며, 사용자가 요청할 때 생성한다. |
-| DEC-D4 | LLM 실패 시 템플릿 설명을 제공한다. |
+| DEC-D2 | MVP에서는 외부 LLM API를 사용하지 않는다. ([ADR-0001](../decisions/ADR-0001-decision-explanation-separation.md)) |
+| DEC-D3 | LLM 설명은 Phase 3에서 구현하며, 사용자가 요청할 때 생성한다. ([ADR-0001](../decisions/ADR-0001-decision-explanation-separation.md)) |
+| DEC-D4 | LLM 실패 시 템플릿 설명을 제공한다. (관련: [ADR-0001](../decisions/ADR-0001-decision-explanation-separation.md)) |
 | DEC-D5 | RAG는 자체 작성 문서와 이용 조건을 확인한 공개 자료를 활용한다. |
 | DEC-D6 | Vector DB는 PostgreSQL + pgvector를 우선 검토한다. |
 | DEC-D7 | Embedding 모델은 Phase 4에서 비교 후 선택한다. |
 | DEC-D8 | AI Agent는 직접 구현하며, 권한은 읽기 전용으로 제한한다. |
-| DEC-D9 | 거래 판정과 상태 변경은 사람이 담당한다. |
+| DEC-D9 | 거래 판정과 상태 변경은 사람이 담당한다. ([ADR-0001](../decisions/ADR-0001-decision-explanation-separation.md)) |
 
 ### E. 화면 및 사용자
 

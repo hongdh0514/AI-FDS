@@ -12,6 +12,6 @@
 
 | 번호 | 제목 | 상태 |
 |---|---|---|
-| 01 | 프로젝트 초기 설정과 Git 작업 흐름 (`01-project-setup-and-git-workflow.md`) | 작성 예정 |
-| 02 | PRD 작성 과정 v0.1~v0.6 (`02-prd-writing.md`) | 작성 예정 |
+| 01 | [저장소 초기 설정과 Git 작업 흐름](01-project-setup-and-git-workflow.md) | 작성 완료 (사후 작성) |
+| 02 | [PRD 작성 과정 v0.1~v0.6](02-prd-writing.md) | 작성 완료 (사후 작성) |
 | 03 | [문서화 규칙과 줄바꿈 설정](03-documentation-rules.md) | 작성 완료 |

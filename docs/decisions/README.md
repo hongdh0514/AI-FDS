@@ -14,8 +14,10 @@
 
 | 번호 | 제목 | 상태 | 관련 결정 |
 |---|---|---|---|
-| ADR-0001 | 판정은 규칙·ML이 하고 LLM은 설명만 한다 | 작성 예정 | PR-01, DEC-D2, DEC-D3, DEC-D9 |
-| ADR-0002 | 위험 점수 산식 v1과 점수 기준 버전 관리 | 작성 예정 | DEC-C12, DEC-C13, DEC-C14 |
-| ADR-0003 | 거래 유형 3종, `TRANSFER` 단일 기록, FP-05 자금 유입 이력 기준 | 작성 예정 | DEC-B8~B12, DEC-C18~C20 |
+| [ADR-0001](ADR-0001-decision-explanation-separation.md) | 판정은 규칙·ML이 하고 LLM은 설명만 한다 | 승인 | PR-01, DEC-D2, DEC-D3, DEC-D9 (관련: DEC-D4) |
+| [ADR-0002](ADR-0002-risk-score-formula-and-versioning.md) | 위험 점수 산식 v1과 점수 기준 버전 관리 | 승인 | DEC-C12, DEC-C13, DEC-C14 (관련: DEC-C6, DEC-C8) |
+| [ADR-0003](ADR-0003-transaction-types-and-inflow-history.md) | 거래 유형 3종, `TRANSFER` 단일 기록, FP-05 자금 유입 이력 기준 | 승인 | DEC-B8~B12, DEC-C18~C20 |
+
+> ADR-0001~0003은 결정 이후에 작성한 사후 기록이다. PRD에 없던 선택지와 이유는 각 ADR 안에 "사후 정리(2026-12-15)"로 구분해 표시했다.
 
 > 배치·단건 분석의 단일 탐지 모듈(DEC-C10, DEC-C11)에 대한 ADR은 구현 단계에서 작성한다.
