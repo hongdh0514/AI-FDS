@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 |---|---|
 | 날짜 | 2026-12-15 |
-| 브랜치 / PR | `docs/documentation-rules` / PR 생성 예정 |
+| 브랜치 / PR | `docs/documentation-rules` / [#2](https://github.com/hongdh0514/AI-FDS/pull/2) |
 | 관련 요구사항 | NFR-DOC-01 (한국어 중심 문서), NFR-SEC-02 (비밀정보 관리), PR-07 (재현성) |
 
 ## 1. 이번 작업에서 만든 것과 이유
