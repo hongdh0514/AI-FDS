@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 |---|---|
 | 날짜 | 2026-12-15 |
-| 브랜치 / PR | `docs/functional-spec` / PR 생성 예정 |
+| 브랜치 / PR | `docs/functional-spec` / [#4](https://github.com/hongdh0514/AI-FDS/pull/4) |
 | 관련 요구사항 | SC-01, SC-02, SC-03, SC-08, FR-136, FR-158, FR-159, FR-121, FR-124, AC-1-34~37, DEC-C21, DEC-C22, DEC-E5~E9 |
 
 ## 1. 이번 작업에서 만든 것과 이유
