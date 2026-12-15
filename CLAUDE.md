@@ -56,6 +56,7 @@ AI-FDS 저장소에서 Claude Code가 따르는 작업 규칙이다.
 ## Git 규칙
 
 - 커밋 메시지는 `종류: 요약` 형식으로 쓴다 (`docs:`, `feat:`, `fix:`, `test:`, `chore:`, `refactor:`).
+- Claude Code가 만든 커밋은 메시지 끝에 `Co-Authored-By:` 줄을 붙인다.
 - PR 본문 마지막 줄에 Claude Code 생성 표시를 남긴다:
   `🤖 Generated with [Claude Code](https://claude.com/claude-code)`
 - 텍스트 파일 줄바꿈은 LF다 (`.gitattributes`, `.editorconfig`). Windows 명령 프롬프트 스크립트(`.bat`, `.cmd`)만 CRLF다. `.ps1`은 LF다.

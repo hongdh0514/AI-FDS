@@ -15,3 +15,4 @@
 | 01 | [저장소 초기 설정과 Git 작업 흐름](01-project-setup-and-git-workflow.md) | 작성 완료 (사후 작성) |
 | 02 | [PRD 작성 과정 v0.1~v0.6](02-prd-writing.md) | 작성 완료 (사후 작성) |
 | 03 | [문서화 규칙과 줄바꿈 설정](03-documentation-rules.md) | 작성 완료 |
+| 04 | [Phase 1 기능 명세 작성](04-functional-spec.md) | 작성 완료 |
